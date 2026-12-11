@@ -1,0 +1,101 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { supabase } from "@/lib/supabase";
+
+export default function ForgotPasswordPage() {
+  const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
+  const [success, setSuccess] = useState(false);
+
+  async function handleReset(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setMessage("");
+    setSuccess(false);
+
+    if (!supabase) {
+      setMessage("Supabase configuration is missing.");
+      return;
+    }
+
+    setLoading(true);
+
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/auth/reset-password`,
+    });
+
+    setLoading(false);
+
+    if (error) {
+      setMessage(error.message);
+      return;
+    }
+
+    setSuccess(true);
+    setMessage("If an account exists for this email, a password reset link will be sent.");
+  }
+
+  return (
+    <main className="flex min-h-screen items-center justify-center bg-[#080b14] px-5 py-10 text-white">
+      <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-[#111827] p-7 shadow-2xl">
+        <div className="mb-8 text-center">
+          <h1 className="text-3xl font-bold tracking-wide">
+            <span className="text-indigo-400">AD</span>FUNNEL OS
+          </h1>
+          <h2 className="mt-5 text-xl font-semibold">Forgot Password?</h2>
+          <p className="mt-2 text-sm text-slate-400">
+            Enter your email address to request a password reset link.
+          </p>
+        </div>
+
+        <form onSubmit={handleReset} className="space-y-5">
+          <div>
+            <label htmlFor="email" className="mb-2 block text-sm text-slate-300">
+              Email Address
+            </label>
+            <input
+              id="email"
+              type="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder="you@example.com"
+              autoComplete="email"
+              required
+              className="w-full rounded-xl border border-slate-700 bg-[#080b14] px-4 py-3 text-sm outline-none focus:border-indigo-500"
+            />
+          </div>
+
+          {message && (
+            <p
+              role="status"
+              className={`rounded-lg p-3 text-sm ${
+                success
+                  ? "bg-emerald-500/10 text-emerald-400"
+                  : "bg-red-500/10 text-red-400"
+              }`}
+            >
+              {message}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full rounded-xl bg-indigo-500 px-4 py-3 text-sm font-semibold transition hover:bg-indigo-600 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {loading ? "Sending..." : "Send Reset Link"}
+          </button>
+        </form>
+
+        <p className="mt-6 text-center text-sm text-slate-400">
+          Remember your password?{" "}
+          <Link href="/login" className="font-semibold text-indigo-400 hover:text-indigo-300">
+            Sign In
+          </Link>
+        </p>
+      </div>
+    </main>
+  );
+}
