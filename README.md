@@ -45,3 +45,4 @@ npm run build
 ## Status
 
 Initial project setup. Integrations and tracking features will be implemented progressively.
+Cloudflare production build trigger.
