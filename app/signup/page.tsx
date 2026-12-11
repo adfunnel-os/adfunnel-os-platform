@@ -33,6 +33,7 @@ export default function SignupPage() {
       email,
       password,
       options: {
+        emailRedirectTo: `${window.location.origin}/auth/callback`,
         data: {
           full_name: name,
         },
@@ -48,7 +49,7 @@ export default function SignupPage() {
 
     setSuccess(true);
     setMessage(
-      "Account registration submitted. Check your email if confirmation is required."
+      "Account registration submitted. Check your email to confirm your account."
     );
   }
 
