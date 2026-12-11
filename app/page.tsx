@@ -1,3 +1,6 @@
+import { redirect } from "next/navigation";
+import { createSupabaseServerClient } from "@/lib/supabase-server";
+
 const stats = [
   { label: "Total Visitors", value: "0", change: "All-time traffic" },
   { label: "Total Clicks", value: "0", change: "Tracked clicks" },
@@ -12,7 +15,14 @@ const quickActions = [
   { title: "Connect CPA Network", description: "Prepare postback integrations.", icon: "⇄" },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const supabase = await createSupabaseServerClient();
+  const { data: { user }, error } = await supabase.auth.getUser();
+
+  if (error || !user) {
+    redirect("/login");
+  }
+
   return (
     <main className="min-h-screen bg-[#080b14] text-slate-100">
       <div className="flex min-h-screen">
@@ -80,6 +90,9 @@ export default function HomePage() {
               <h3 className="text-xl font-semibold">Welcome to ADFUNNEL OS</h3>
               <p className="mt-2 text-sm text-slate-400">
                 Manage your landing pages, advertising campaigns, tracking and CPA revenue from one workspace.
+              </p>
+              <p className="mt-2 text-xs text-slate-500">
+                Signed in as: {user.email}
               </p>
             </div>
 
