@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
+import LogoutButton from "@/app/components/logout-button";
 
 const stats = [
   { label: "Total Visitors", value: "0", change: "All-time traffic" },
@@ -17,7 +18,10 @@ const quickActions = [
 
 export default async function HomePage() {
   const supabase = await createSupabaseServerClient();
-  const { data: { user }, error } = await supabase.auth.getUser();
+  const {
+    data: { user },
+    error,
+  } = await supabase.auth.getUser();
 
   if (error || !user) {
     redirect("/login");
@@ -42,6 +46,7 @@ export default async function HomePage() {
             <a href="#" className="block rounded-xl bg-indigo-500/15 px-4 py-3 text-sm font-semibold text-indigo-300">
               ◫ Dashboard
             </a>
+
             {[
               "Landing Pages",
               "Campaigns",
@@ -64,7 +69,9 @@ export default async function HomePage() {
 
           <div className="mt-12 rounded-xl border border-slate-800 bg-slate-900/70 p-4">
             <p className="text-sm font-semibold">Free Plan</p>
-            <p className="mt-1 text-xs text-slate-500">Your workspace is being prepared.</p>
+            <p className="mt-1 text-xs text-slate-500">
+              Your workspace is being prepared.
+            </p>
           </div>
         </aside>
 
@@ -75,13 +82,12 @@ export default async function HomePage() {
               <h2 className="mt-1 text-2xl font-bold">Dashboard</h2>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs text-emerald-400">
                 ● System Setup
               </span>
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-500 font-bold">
-                A
-              </div>
+
+              <LogoutButton />
             </div>
           </header>
 
@@ -98,7 +104,10 @@ export default async function HomePage() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
               {stats.map((stat) => (
-                <div key={stat.label} className="rounded-2xl border border-slate-800 bg-[#111827] p-5">
+                <div
+                  key={stat.label}
+                  className="rounded-2xl border border-slate-800 bg-[#111827] p-5"
+                >
                   <p className="text-sm text-slate-400">{stat.label}</p>
                   <p className="mt-4 text-3xl font-bold">{stat.value}</p>
                   <p className="mt-2 text-xs text-slate-500">{stat.change}</p>
@@ -109,7 +118,9 @@ export default async function HomePage() {
             <div className="mt-10">
               <div className="mb-5">
                 <h3 className="text-lg font-semibold">Quick Actions</h3>
-                <p className="mt-1 text-sm text-slate-400">Your main tools will be built here.</p>
+                <p className="mt-1 text-sm text-slate-400">
+                  Your main tools will be built here.
+                </p>
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -122,8 +133,12 @@ export default async function HomePage() {
                       {action.icon}
                     </div>
                     <h4 className="font-semibold">{action.title}</h4>
-                    <p className="mt-2 text-sm text-slate-400">{action.description}</p>
-                    <p className="mt-5 text-xs font-semibold text-indigo-300">COMING SOON →</p>
+                    <p className="mt-2 text-sm text-slate-400">
+                      {action.description}
+                    </p>
+                    <p className="mt-5 text-xs font-semibold text-indigo-300">
+                      COMING SOON →
+                    </p>
                   </div>
                 ))}
               </div>
